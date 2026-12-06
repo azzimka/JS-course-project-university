@@ -3,10 +3,126 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Horizon Travel Bureau — Excursions &amp; Events</title>
     <link rel="stylesheet" href="./dist/style.css">
 </head>
 <body>
-    <h1>I am started</h1>
+    <div class="app">
+        <header class="header">
+            <div class="header__top">
+                <a href="#home" class="logo header__logo" data-page="home">Horizon Travel</a>
+
+                <button
+                    class="header__burger"
+                    id="burger-btn"
+                    type="button"
+                    aria-label="Toggle navigation menu"
+                    aria-expanded="false"
+                    aria-controls="main-nav"
+                >
+                    <span class="header__burger-line" aria-hidden="true"></span>
+                    <span class="header__burger-line" aria-hidden="true"></span>
+                    <span class="header__burger-line" aria-hidden="true"></span>
+                </button>
+
+                <nav class="nav header__nav" id="main-nav" aria-label="Main navigation">
+                    <ul class="nav__list">
+                        <li class="nav__item">
+                            <a href="#home" class="nav__link nav__link--active" data-page="home">Home</a>
+                        </li>
+
+                        <li class="nav__item nav__item--has-submenu">
+                            <a href="#tours" class="nav__link" data-page="tours" aria-haspopup="true" aria-expanded="false">
+                                Excursions
+                            </a>
+                            <ul class="nav__submenu">
+                                <li class="nav__submenu-item">
+                                    <a href="#tours" class="nav__submenu-link" data-page="tours" data-category="all">All Tours</a>
+                                </li>
+                                <li class="nav__submenu-item">
+                                    <a href="#tours" class="nav__submenu-link" data-page="tours" data-category="city">City</a>
+                                </li>
+                                <li class="nav__submenu-item">
+                                    <a href="#tours" class="nav__submenu-link" data-page="tours" data-category="nature">Nature</a>
+                                </li>
+                                <li class="nav__submenu-item">
+                                    <a href="#tours" class="nav__submenu-link" data-page="tours" data-category="gastro">Gastro</a>
+                                </li>
+                                <li class="nav__submenu-item">
+                                    <a href="#tours" class="nav__submenu-link" data-page="tours" data-category="history">History</a>
+                                </li>
+                                <li class="nav__submenu-item">
+                                    <a href="#tours" class="nav__submenu-link" data-page="tours" data-category="adventure">Adventure</a>
+                                </li>
+                            </ul>
+                        </li>
+
+                        <li class="nav__item">
+                            <a href="#gallery" class="nav__link" data-page="gallery">Gallery</a>
+                        </li>
+
+                        <li class="nav__item">
+                            <a href="#calendar" class="nav__link" data-page="calendar">My Calendar</a>
+                        </li>
+
+                        <li class="nav__item">
+                            <a href="#contacts" class="nav__link" data-page="contacts">Contacts</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <section class="slider" aria-label="Featured tours">
+                <div class="slider__viewport">
+                    <div class="slider__track" id="slider-track"></div>
+                </div>
+
+                <button
+                    class="slider__btn slider__btn--prev"
+                    id="slider-prev"
+                    type="button"
+                    aria-label="Previous slide"
+                >
+                    &#10094;
+                </button>
+                <button
+                    class="slider__btn slider__btn--next"
+                    id="slider-next"
+                    type="button"
+                    aria-label="Next slide"
+                >
+                    &#10095;
+                </button>
+
+                <div class="slider__dots" id="slider-dots" role="tablist" aria-label="Slide navigation"></div>
+            </section>
+        </header>
+
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <ol class="breadcrumbs__list" id="breadcrumbs-list">
+                <li class="breadcrumbs__item breadcrumbs__item--active" aria-current="page">Home</li>
+            </ol>
+        </nav>
+
+        <main class="main" id="app-content">
+            <p class="main__loading">Loading Horizon Travel Bureau...</p>
+        </main>
+
+        <footer class="footer">
+            <div class="footer__inner">
+                <p class="footer__copyright">&copy; 2026 Horizon Travel Bureau. All rights reserved.</p>
+                <nav class="footer__nav" aria-label="Footer navigation">
+                    <a href="#tours" class="footer__link" data-page="tours">Excursions</a>
+                    <a href="#calendar" class="footer__link" data-page="calendar">My Calendar</a>
+                    <a href="#contacts" class="footer__link" data-page="contacts">Contacts</a>
+                </nav>
+            </div>
+        </footer>
+    </div>
+
+    <div class="modal-root" id="modal-root"></div>
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="./scripts/main.js"></script>
 </body>
 </html>

@@ -1,0 +1,407 @@
+@use "variables" as v;
+@use "mixins" as m;
+@use "placeholders";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  font-family: v.$font-main;
+  font-size: 16px;
+  line-height: 1.5;
+  color: v.$color-text;
+  background-color: v.$color-bg;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+// SPA shell: header, breadcrumbs & footer stay stationary while <main> stretches & scrolls
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+}
+
+// Header & Top Navigation
+.header {
+  flex-shrink: 0;
+  position: relative;
+  z-index: v.$z-header;
+  background-color: v.$color-primary;
+  color: v.$color-text-light;
+  box-shadow: v.$shadow-sm;
+
+  &__top {
+    @extend %container-inner;
+    @include m.flex-between(v.$space-md);
+    min-height: 60px;
+    padding-block: v.$space-sm;
+  }
+
+  &__burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: v.$radius-sm;
+    background: transparent;
+    cursor: pointer;
+
+    &-line {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: v.$color-text-light;
+      border-radius: 2px;
+      transition: transform v.$transition-fast, opacity v.$transition-fast;
+    }
+  }
+}
+
+.logo {
+  font-size: v.$font-size-lg;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  color: v.$color-text-light;
+  white-space: nowrap;
+
+  &:hover {
+    color: #ffd166;
+  }
+}
+
+// Desktop menu with horizontal indentation, vertical separators, and submenu
+.nav {
+  &__list {
+    display: flex;
+    align-items: center;
+  }
+
+  &__item {
+    position: relative;
+    display: flex;
+    align-items: center;
+
+    // Vertical separator line between desktop menu items
+    &:not(:last-child)::after {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 18px;
+      background-color: rgba(255, 255, 255, 0.35);
+    }
+
+    &--has-submenu > .nav__link::after {
+      content: "▾";
+      margin-left: 6px;
+      font-size: 0.75em;
+    }
+
+    &--has-submenu:hover .nav__submenu,
+    &--has-submenu:focus-within .nav__submenu,
+    &--open .nav__submenu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.45rem 1rem;
+    font-size: v.$font-size-sm;
+    font-weight: 600;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+    transition: color v.$transition-fast, background-color v.$transition-fast;
+
+    &:hover {
+      color: #ffd166;
+    }
+
+    &--active {
+      color: #ffd166;
+      text-decoration: underline;
+      text-underline-offset: 6px;
+    }
+  }
+
+  &__submenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 190px;
+    padding: v.$space-xs 0;
+    background-color: v.$color-surface;
+    color: v.$color-text;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-sm;
+    box-shadow: v.$shadow-md;
+    z-index: v.$z-dropdown;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(6px);
+    transition: opacity v.$transition-fast, transform v.$transition-fast, visibility v.$transition-fast;
+  }
+
+  &__submenu-link {
+    display: block;
+    padding: 0.5rem 1rem;
+    font-size: v.$font-size-sm;
+    text-decoration: none;
+    color: v.$color-text;
+    transition: background-color v.$transition-fast, color v.$transition-fast;
+
+    &:hover,
+    &--active {
+      background-color: v.$color-surface-alt;
+      color: v.$color-primary;
+      font-weight: 600;
+    }
+  }
+}
+
+// Hero Slider inside top block
+.slider {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  background-color: v.$color-primary-dark;
+  overflow: hidden;
+
+  &__viewport {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  &__track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease;
+  }
+
+  &__slide {
+    position: relative;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: v.$space-lg 4rem;
+    background: linear-gradient(90deg, rgba(9, 50, 61, 0.85) 0%, rgba(9, 50, 61, 0.35) 65%, rgba(9, 50, 61, 0.1) 100%);
+    color: v.$color-text-light;
+  }
+
+  &__title {
+    font-size: v.$font-size-xl;
+    font-weight: 700;
+    margin-bottom: v.$space-xs;
+  }
+
+  &__meta {
+    font-size: v.$font-size-sm;
+    opacity: 0.92;
+  }
+
+  &__btn {
+    @include m.flex-center();
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(9, 50, 61, 0.65);
+    color: v.$color-text-light;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color v.$transition-fast;
+
+    &:hover {
+      background-color: v.$color-accent;
+    }
+
+    &--prev {
+      left: v.$space-md;
+    }
+
+    &--next {
+      right: v.$space-md;
+    }
+  }
+
+  &__dots {
+    @include m.flex-center(v.$space-sm);
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  &__dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.35);
+    cursor: pointer;
+    transition: background-color v.$transition-fast, transform v.$transition-fast;
+
+    &--active {
+      background-color: v.$color-accent;
+      border-color: v.$color-accent;
+      transform: scale(1.2);
+    }
+  }
+}
+
+// Breadcrumbs — stationary right above main content
+.breadcrumbs {
+  flex-shrink: 0;
+  background-color: v.$color-surface;
+  border-bottom: 1px solid v.$color-border;
+
+  &__list {
+    @extend %container-inner;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: v.$space-sm;
+    padding-block: 0.6rem;
+    font-size: v.$font-size-sm;
+  }
+
+  &__item {
+    display: inline-flex;
+    align-items: center;
+    gap: v.$space-sm;
+    color: v.$color-text-muted;
+
+    &:not(:last-child)::after {
+      content: "/";
+      color: v.$color-border;
+    }
+
+    &--active {
+      color: v.$color-primary;
+      font-weight: 600;
+    }
+  }
+
+  &__link {
+    text-decoration: none;
+    color: v.$color-text-muted;
+
+    &:hover {
+      color: v.$color-primary;
+      text-decoration: underline;
+    }
+  }
+}
+
+// Main scrollable content area
+.main {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-block: v.$space-lg;
+
+  &__container {
+    @extend %container-inner;
+  }
+
+  &__loading {
+    @extend %container-inner;
+    padding-block: v.$space-xl;
+    text-align: center;
+    color: v.$color-text-muted;
+  }
+}
+
+// Stationary Footer
+.footer {
+  flex-shrink: 0;
+  background-color: v.$color-primary-dark;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: v.$font-size-xs;
+
+  &__inner {
+    @extend %container-inner;
+    @include m.flex-between(v.$space-md);
+    padding-block: 0.7rem;
+  }
+
+  &__nav {
+    display: flex;
+    gap: v.$space-md;
+  }
+
+  &__link {
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.85);
+
+    &:hover {
+      color: #ffd166;
+    }
+  }
+}

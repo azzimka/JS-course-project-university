@@ -1,0 +1,140 @@
+@use "variables" as v;
+@use "mixins" as m;
+
+// Tablet adaptations
+@include m.respond-max(v.$bp-tablet) {
+  .controls {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .calendar {
+    grid-template-columns: 1fr;
+  }
+
+  .contacts {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Mobile adaptations
+@include m.respond-max(v.$bp-mobile) {
+  .header {
+    &__top {
+      padding-inline: v.$space-md;
+      flex-wrap: wrap;
+    }
+
+    &__burger {
+      display: flex;
+    }
+
+    &__nav {
+      display: none;
+      width: 100%;
+      padding-top: v.$space-sm;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+
+      &.nav--open {
+        display: block;
+      }
+    }
+  }
+
+  .nav {
+    &__list {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    &__item {
+      flex-direction: column;
+      align-items: stretch;
+
+      &:not(:last-child)::after {
+        display: none;
+      }
+    }
+
+    &__link {
+      padding: 0.6rem 0.5rem;
+    }
+
+    &__submenu {
+      position: static;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      box-shadow: none;
+      border: none;
+      border-radius: v.$radius-sm;
+      background-color: rgba(255, 255, 255, 0.1);
+      margin-bottom: v.$space-xs;
+    }
+
+    &__submenu-link {
+      color: rgba(255, 255, 255, 0.9);
+      padding-left: 1.5rem;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.16);
+        color: #ffd166;
+      }
+    }
+  }
+
+  .slider {
+    height: 155px;
+
+    &__overlay {
+      padding: v.$space-md 3rem;
+    }
+
+    &__title {
+      font-size: v.$font-size-lg;
+    }
+  }
+
+  .breadcrumbs__list,
+  .main__container,
+  .footer__inner {
+    padding-inline: v.$space-md;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    text-align: center;
+    gap: v.$space-xs;
+  }
+}
+
+// Extra-small screens (< 480px) — prevent any horizontal overflow
+@include m.respond-max(v.$bp-small) {
+  .gallery {
+    &__card {
+      width: 100%;
+      max-width: 300px;
+    }
+
+    &__frame {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  .calendar__day {
+    min-height: 48px;
+    padding: 4px;
+    font-size: v.$font-size-xs;
+  }
+
+  .toast-container {
+    left: v.$space-md;
+    right: v.$space-md;
+    max-width: none;
+  }
+}

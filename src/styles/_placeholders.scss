@@ -1,0 +1,59 @@
+@use "variables" as v;
+
+%card-surface {
+  background-color: v.$color-surface;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-md;
+  box-shadow: v.$shadow-sm;
+}
+
+%btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: v.$space-sm;
+  padding: 0.6rem 1.15rem;
+  border: none;
+  border-radius: v.$radius-sm;
+  font-family: inherit;
+  font-size: v.$font-size-sm;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color v.$transition-fast, color v.$transition-fast, transform v.$transition-fast;
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+
+%input-base {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid v.$color-border;
+  border-radius: v.$radius-sm;
+  background-color: v.$color-surface;
+  color: v.$color-text;
+  font-family: inherit;
+  font-size: v.$font-size-sm;
+  transition: border-color v.$transition-fast, box-shadow v.$transition-fast;
+
+  &:focus {
+    outline: none;
+    border-color: v.$color-primary-light;
+    box-shadow: 0 0 0 3px rgba(22, 105, 122, 0.16);
+  }
+}
+
+%container-inner {
+  width: 100%;
+  max-width: v.$container-max;
+  margin-inline: auto;
+  padding-inline: v.$space-lg;
+}

@@ -1,0 +1,541 @@
+@use "variables" as v;
+@use "mixins" as m;
+@use "placeholders";
+
+// Reusable Buttons
+.btn {
+  @extend %btn-base;
+
+  &--primary {
+    @include m.button-variant(v.$color-primary, v.$color-text-light, v.$color-primary-light);
+  }
+
+  &--accent {
+    @include m.button-variant(v.$color-accent, v.$color-text-light, v.$color-accent-hover);
+  }
+
+  &--outline {
+    background-color: transparent;
+    color: v.$color-primary;
+    border: 1px solid v.$color-primary;
+
+    &:hover:not(:disabled) {
+      background-color: v.$color-primary;
+      color: v.$color-text-light;
+    }
+  }
+
+  &--danger {
+    @include m.button-variant(v.$color-danger, v.$color-text-light, #9b1c1c);
+  }
+}
+
+// Section headers
+.section-header {
+  @include m.flex-between(v.$space-md);
+  flex-wrap: wrap;
+  margin-bottom: v.$space-lg;
+
+  &__title {
+    font-size: v.$font-size-2xl;
+    color: v.$color-text;
+  }
+
+  &__subtitle {
+    margin-top: v.$space-xs;
+    color: v.$color-text-muted;
+    font-size: v.$font-size-sm;
+  }
+}
+
+// Home page ("About Bureau")
+.about {
+  display: grid;
+  gap: v.$space-lg;
+
+  &__hero {
+    @extend %card-surface;
+    padding: v.$space-xl;
+    display: grid;
+    gap: v.$space-md;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: v.$space-md;
+  }
+
+  &__stat {
+    @extend %card-surface;
+    padding: v.$space-lg;
+    text-align: center;
+
+    &-value {
+      font-size: v.$font-size-2xl;
+      font-weight: 800;
+      color: v.$color-primary;
+    }
+
+    &-label {
+      margin-top: v.$space-xs;
+      font-size: v.$font-size-sm;
+      color: v.$color-text-muted;
+    }
+  }
+}
+
+// Controls bar (Search, Filter, Sort)
+.controls {
+  @extend %card-surface;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  gap: v.$space-md;
+  padding: v.$space-md;
+  margin-bottom: v.$space-lg;
+  align-items: end;
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-xs;
+  }
+
+  &__label {
+    font-size: v.$font-size-xs;
+    font-weight: 600;
+    color: v.$color-text-muted;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  &__input,
+  &__select {
+    @extend %input-base;
+  }
+
+  &__checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: v.$space-sm;
+    font-size: v.$font-size-sm;
+    cursor: pointer;
+    padding-bottom: 0.5rem;
+    white-space: nowrap;
+  }
+}
+
+// Tours Grid & Card
+.tours-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: v.$space-lg;
+}
+
+.tour-card {
+  @extend %card-surface;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform v.$transition-fast, box-shadow v.$transition-fast;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: v.$shadow-md;
+  }
+
+  &__media {
+    position: relative;
+    height: 185px;
+    overflow: hidden;
+    background-color: v.$color-surface-alt;
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__badge {
+    position: absolute;
+    top: v.$space-sm;
+    left: v.$space-sm;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background-color: rgba(15, 76, 92, 0.88);
+    color: v.$color-text-light;
+    font-size: v.$font-size-xs;
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+
+  &__body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: v.$space-sm;
+    padding: v.$space-md;
+  }
+
+  &__title {
+    font-size: v.$font-size-lg;
+    color: v.$color-text;
+  }
+
+  &__desc {
+    @include m.line-clamp(2);
+    font-size: v.$font-size-sm;
+    color: v.$color-text-muted;
+  }
+
+  &__schedule {
+    display: flex;
+    flex-wrap: wrap;
+    gap: v.$space-sm;
+    font-size: v.$font-size-xs;
+    color: v.$color-text-muted;
+    padding-top: v.$space-xs;
+    border-top: 1px solid v.$color-surface-alt;
+  }
+
+  &__seats {
+    display: inline-flex;
+    align-items: center;
+    gap: v.$space-xs;
+    padding: 0.3rem 0.6rem;
+    border-radius: v.$radius-sm;
+    font-size: v.$font-size-xs;
+    font-weight: 600;
+    width: fit-content;
+
+    &--available {
+      background-color: v.$color-success-bg;
+      color: v.$color-success;
+    }
+
+    &--low {
+      background-color: v.$color-warning-bg;
+      color: v.$color-warning;
+    }
+
+    &--full {
+      background-color: v.$color-danger-bg;
+      color: v.$color-danger;
+    }
+  }
+
+  &__footer {
+    @include m.flex-between(v.$space-sm);
+    margin-top: auto;
+    padding-top: v.$space-sm;
+  }
+
+  &__price {
+    font-size: v.$font-size-xl;
+    font-weight: 800;
+    color: v.$color-primary;
+  }
+}
+
+// Client Pagination
+.pagination {
+  @include m.flex-center(v.$space-sm);
+  flex-wrap: wrap;
+  margin-top: v.$space-xl;
+
+  &__btn {
+    @extend %btn-base;
+    min-width: 38px;
+    padding: 0.45rem 0.8rem;
+    background-color: v.$color-surface;
+    color: v.$color-text;
+    border: 1px solid v.$color-border;
+
+    &:hover:not(:disabled) {
+      border-color: v.$color-primary;
+      color: v.$color-primary;
+    }
+
+    &--active {
+      background-color: v.$color-primary;
+      border-color: v.$color-primary;
+      color: v.$color-text-light;
+    }
+  }
+}
+
+// Gallery — strict 300 x 300 px cards with adaptive fit options
+.gallery {
+  &__toolbar {
+    @include m.flex-between(v.$space-md);
+    flex-wrap: wrap;
+    margin-bottom: v.$space-lg;
+  }
+
+  &__modes {
+    display: inline-flex;
+    gap: v.$space-sm;
+  }
+
+  &__grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: v.$space-lg;
+  }
+
+  &__card {
+    @extend %card-surface;
+    width: 300px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform v.$transition-fast, box-shadow v.$transition-fast;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: v.$shadow-md;
+    }
+  }
+
+  &__frame {
+    width: 300px;
+    height: 300px;
+    background-color: v.$color-surface-alt;
+    overflow: hidden;
+    @include m.flex-center();
+  }
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform v.$transition-base;
+
+    &--contain {
+      object-fit: contain;
+    }
+  }
+
+  &__caption {
+    padding: 0.65rem v.$space-md;
+    font-size: v.$font-size-sm;
+    font-weight: 600;
+    color: v.$color-text;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// Calendar
+.calendar {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: v.$space-lg;
+  align-items: start;
+
+  &__board,
+  &__details {
+    @extend %card-surface;
+    padding: v.$space-lg;
+  }
+
+  &__header {
+    @include m.flex-between(v.$space-sm);
+    margin-bottom: v.$space-md;
+  }
+
+  &__month {
+    font-size: v.$font-size-lg;
+    font-weight: 700;
+  }
+
+  &__weekdays,
+  &__days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+  }
+
+  &__weekday {
+    text-align: center;
+    font-size: v.$font-size-xs;
+    font-weight: 700;
+    color: v.$color-text-muted;
+    padding-bottom: v.$space-xs;
+  }
+
+  &__day {
+    min-height: 64px;
+    padding: 6px;
+    border: 1px solid v.$color-border;
+    border-radius: v.$radius-sm;
+    background-color: v.$color-surface;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    cursor: pointer;
+    transition: border-color v.$transition-fast, background-color v.$transition-fast;
+
+    &:hover {
+      border-color: v.$color-primary-light;
+    }
+
+    &--empty {
+      background-color: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    &--today {
+      border-color: v.$color-accent;
+      font-weight: 700;
+    }
+
+    &--booked {
+      background-color: v.$color-success-bg;
+      border-color: v.$color-success;
+    }
+
+    &--selected {
+      box-shadow: 0 0 0 2px v.$color-primary;
+    }
+  }
+
+  &__dot {
+    font-size: 0.7rem;
+    padding: 1px 5px;
+    border-radius: 999px;
+    background-color: v.$color-success;
+    color: v.$color-text-light;
+    font-weight: 600;
+  }
+}
+
+// Contacts & Map
+.contacts {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: v.$space-lg;
+
+  &__info,
+  &__map-wrap {
+    @extend %card-surface;
+    padding: v.$space-lg;
+  }
+
+  &__list {
+    display: grid;
+    gap: v.$space-md;
+    margin-top: v.$space-md;
+  }
+
+  &__map {
+    width: 100%;
+    height: 360px;
+    border: 0;
+    border-radius: v.$radius-sm;
+  }
+}
+
+// Modal (Booking & Lightbox)
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: v.$z-modal;
+  background-color: rgba(16, 42, 67, 0.6);
+  @include m.flex-center();
+  padding: v.$space-md;
+}
+
+.modal {
+  @extend %card-surface;
+  width: 100%;
+  max-width: 480px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: v.$space-lg;
+  box-shadow: v.$shadow-lg;
+
+  &__header {
+    @include m.flex-between(v.$space-md);
+    margin-bottom: v.$space-md;
+  }
+
+  &__close {
+    border: none;
+    background: transparent;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    color: v.$color-text-muted;
+
+    &:hover {
+      color: v.$color-text;
+    }
+  }
+
+  &__form {
+    display: grid;
+    gap: v.$space-md;
+  }
+
+  &__field {
+    display: grid;
+    gap: v.$space-xs;
+  }
+
+  &__input {
+    @extend %input-base;
+  }
+
+  &__error {
+    font-size: v.$font-size-xs;
+    color: v.$color-danger;
+  }
+}
+
+// Toast notifications & Error banners
+.toast-container {
+  position: fixed;
+  right: v.$space-lg;
+  bottom: v.$space-lg;
+  z-index: v.$z-toast;
+  display: flex;
+  flex-direction: column;
+  gap: v.$space-sm;
+  max-width: 340px;
+}
+
+.toast {
+  padding: 0.75rem 1rem;
+  border-radius: v.$radius-sm;
+  color: v.$color-text-light;
+  font-size: v.$font-size-sm;
+  font-weight: 600;
+  box-shadow: v.$shadow-md;
+
+  &--success {
+    background-color: v.$color-success;
+  }
+
+  &--error {
+    background-color: v.$color-danger;
+  }
+
+  &--info {
+    background-color: v.$color-primary;
+  }
+}
+
+.error-state {
+  @extend %card-surface;
+  padding: v.$space-xl;
+  text-align: center;
+  border-color: v.$color-danger;
+  display: grid;
+  justify-items: center;
+  gap: v.$space-md;
+}

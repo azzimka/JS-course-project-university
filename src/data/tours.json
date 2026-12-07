@@ -11,7 +11,7 @@
     "totalSeats": 20,
     "bookedSeats": 14,
     "guide": "Elena Petrova",
-    "image": "https://picsum.photos/seed/oldtown/600/400"
+    "image": "./assets/images/tour-01.jpg"
   },
   {
     "id": 2,
@@ -25,7 +25,7 @@
     "totalSeats": 12,
     "bookedSeats": 10,
     "guide": "Marco Rossi",
-    "image": "https://picsum.photos/seed/alpinelake/500/700"
+    "image": "./assets/images/tour-02.jpg"
   },
   {
     "id": 3,
@@ -39,7 +39,7 @@
     "totalSeats": 15,
     "bookedSeats": 15,
     "guide": "Sofia Chen",
-    "image": "https://picsum.photos/seed/gastro/600/600"
+    "image": "./assets/images/tour-03.jpg"
   },
   {
     "id": 4,
@@ -53,7 +53,7 @@
     "totalSeats": 25,
     "bookedSeats": 8,
     "guide": "Elena Petrova",
-    "image": "https://picsum.photos/seed/castle/800/450"
+    "image": "./assets/images/tour-04.jpg"
   },
   {
     "id": 5,
@@ -67,7 +67,7 @@
     "totalSeats": 16,
     "bookedSeats": 4,
     "guide": "Marco Rossi",
-    "image": "https://picsum.photos/seed/waterfall/450/600"
+    "image": "./assets/images/tour-05.jpg"
   },
   {
     "id": 6,
@@ -81,7 +81,7 @@
     "totalSeats": 18,
     "bookedSeats": 11,
     "guide": "David Kim",
-    "image": "https://picsum.photos/seed/nightcity/700/500"
+    "image": "./assets/images/tour-06.jpg"
   },
   {
     "id": 7,
@@ -95,7 +95,7 @@
     "totalSeats": 10,
     "bookedSeats": 6,
     "guide": "Sofia Chen",
-    "image": "https://picsum.photos/seed/vineyard/600/400"
+    "image": "./assets/images/tour-07.jpg"
   },
   {
     "id": 8,
@@ -109,7 +109,7 @@
     "totalSeats": 20,
     "bookedSeats": 5,
     "guide": "Elena Petrova",
-    "image": "https://picsum.photos/seed/ruins/500/500"
+    "image": "./assets/images/tour-08.jpg"
   },
   {
     "id": 9,
@@ -123,7 +123,7 @@
     "totalSeats": 14,
     "bookedSeats": 9,
     "guide": "Marco Rossi",
-    "image": "https://picsum.photos/seed/kayak/750/420"
+    "image": "./assets/images/tour-09.jpg"
   },
   {
     "id": 10,
@@ -137,7 +137,7 @@
     "totalSeats": 15,
     "bookedSeats": 3,
     "guide": "David Kim",
-    "image": "https://picsum.photos/seed/streetart/400/550"
+    "image": "./assets/images/tour-10.jpg"
   },
   {
     "id": 11,
@@ -151,7 +151,7 @@
     "totalSeats": 12,
     "bookedSeats": 7,
     "guide": "Sofia Chen",
-    "image": "https://picsum.photos/seed/chocolate/600/450"
+    "image": "./assets/images/tour-11.jpg"
   },
   {
     "id": 12,
@@ -165,6 +165,6 @@
     "totalSeats": 10,
     "bookedSeats": 2,
     "guide": "Marco Rossi",
-    "image": "https://picsum.photos/seed/canyon/640/480"
+    "image": "./assets/images/tour-12.jpg"
   }
 ]

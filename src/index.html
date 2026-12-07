@@ -10,7 +10,10 @@
     <div class="app">
         <header class="header">
             <div class="header__top">
-                <a href="#home" class="logo header__logo" data-page="home">Horizon Travel</a>
+                <a href="#home" class="logo header__logo" data-page="home">
+                    <img class="logo__img" src="./assets/images/logo.png" alt="" width="34" height="34">
+                    <span class="logo__text">Horizon Travel</span>
+                </a>
 
                 <button
                     class="header__burger"
@@ -32,10 +35,21 @@
                         </li>
 
                         <li class="nav__item nav__item--has-submenu">
-                            <a href="#tours" class="nav__link" data-page="tours" aria-haspopup="true" aria-expanded="false">
-                                Excursions
-                            </a>
-                            <ul class="nav__submenu">
+                            <div class="nav__item-head">
+                                <a href="#tours" class="nav__link" data-page="tours">
+                                    Excursions
+                                </a>
+                                <button
+                                    class="nav__submenu-toggle"
+                                    type="button"
+                                    aria-label="Toggle Excursions submenu"
+                                    aria-expanded="false"
+                                    aria-controls="excursions-submenu"
+                                >
+                                    <span class="nav__submenu-arrow" aria-hidden="true">&#9662;</span>
+                                </button>
+                            </div>
+                            <ul class="nav__submenu" id="excursions-submenu">
                                 <li class="nav__submenu-item">
                                     <a href="#tours" class="nav__submenu-link" data-page="tours" data-category="all">All Tours</a>
                                 </li>

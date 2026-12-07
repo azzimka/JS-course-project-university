@@ -1,6 +1,4 @@
-/**
- * API service for loading tours data asynchronously with timeout & validation.
- */
+
 
 const TOURS_ENDPOINT = './data/tours.json';
 const REQUEST_TIMEOUT_MS = 8000;

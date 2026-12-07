@@ -1,4 +1,3 @@
-@charset "UTF-8";
 .about__hero, .about__stat, .controls, .tour-card, .gallery__card, .calendar__board, .calendar__details, .contacts__info, .contacts__map-wrap, .modal, .error-state {
   background-color: #ffffff;
   border: 1px solid #d9e2ec;
@@ -147,12 +146,23 @@ p {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-size: 1.125rem;
   font-weight: 800;
   letter-spacing: 0.02em;
   text-decoration: none;
   color: #ffffff;
   white-space: nowrap;
+}
+.logo__img {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid rgba(255, 209, 102, 0.7);
+  flex-shrink: 0;
 }
 .logo:hover {
   color: #ffd166;
@@ -161,6 +171,36 @@ p {
 .nav__list {
   display: flex;
   align-items: center;
+}
+.nav__item-head {
+  display: inline-flex;
+  align-items: center;
+}
+.nav__submenu-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-left: -4px;
+  margin-right: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.nav__submenu-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffd166;
+}
+.nav__submenu-arrow {
+  display: inline-block;
+  font-size: 0.8rem;
+  line-height: 1;
+  transition: transform 0.2s ease;
 }
 .nav__item {
   position: relative;
@@ -174,15 +214,13 @@ p {
   height: 18px;
   background-color: rgba(255, 255, 255, 0.35);
 }
-.nav__item--has-submenu > .nav__link::after {
-  content: "▾";
-  margin-left: 6px;
-  font-size: 0.75em;
-}
-.nav__item--has-submenu:hover .nav__submenu, .nav__item--has-submenu:focus-within .nav__submenu, .nav__item--open .nav__submenu {
+.nav__item--has-submenu:hover .nav__submenu, .nav__item--open .nav__submenu {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+.nav__item--open .nav__submenu-arrow {
+  transform: rotate(180deg);
 }
 .nav__link {
   display: inline-flex;
@@ -200,8 +238,7 @@ p {
 }
 .nav__link--active {
   color: #ffd166;
-  text-decoration: underline;
-  text-underline-offset: 6px;
+  box-shadow: inset 0 -2px 0 #ffd166;
 }
 .nav__submenu {
   position: absolute;
@@ -904,7 +941,10 @@ p {
   .header__nav {
     display: none;
     width: 100%;
+    max-height: 60vh;
+    overflow-y: auto;
     padding-top: 0.5rem;
+    padding-bottom: 0.25rem;
     border-top: 1px solid rgba(255, 255, 255, 0.2);
   }
   .header__nav.nav--open {
@@ -913,6 +953,33 @@ p {
   .nav__list {
     flex-direction: column;
     align-items: stretch;
+    gap: 2px;
+  }
+  .nav__item-head {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    width: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: background-color 0.2s ease;
+  }
+  .nav__item-head:has(.nav__link--active) {
+    background-color: rgba(255, 209, 102, 0.14);
+  }
+  .nav__item-head .nav__link--active {
+    background-color: transparent;
+  }
+  .nav__submenu-toggle {
+    width: 42px;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+    background-color: transparent;
+    color: rgba(255, 255, 255, 0.9);
+  }
+  .nav__submenu-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.08);
   }
   .nav__item {
     flex-direction: column;
@@ -921,27 +988,51 @@ p {
   .nav__item:not(:last-child)::after {
     display: none;
   }
+  .nav__item--has-submenu:hover .nav__submenu {
+    display: none;
+  }
+  .nav__item--open .nav__submenu, .nav__item--has-submenu.nav__item--open:hover .nav__submenu {
+    display: grid;
+  }
   .nav__link {
-    padding: 0.6rem 0.5rem;
+    flex: 1 1 auto;
+    padding: 0.6rem 0.75rem;
+    border-radius: 6px;
+  }
+  .nav__link--active {
+    box-shadow: none;
+    background-color: rgba(255, 209, 102, 0.14);
+    color: #ffd166;
   }
   .nav__submenu {
     position: static;
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
     opacity: 1;
     visibility: visible;
     transform: none;
     box-shadow: none;
-    border: none;
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 6px;
-    background-color: rgba(255, 255, 255, 0.1);
-    margin-bottom: 0.25rem;
+    background-color: rgba(9, 50, 61, 0.45);
+    padding: 0.5rem;
+    margin: 0.25rem 0 0.5rem;
   }
   .nav__submenu-link {
     color: rgba(255, 255, 255, 0.9);
-    padding-left: 1.5rem;
+    padding: 0.45rem 0.75rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
   }
   .nav__submenu-link:hover {
-    background-color: rgba(255, 255, 255, 0.16);
+    background-color: rgba(255, 255, 255, 0.12);
     color: #ffd166;
+  }
+  .nav__submenu-link--active {
+    background-color: rgba(255, 209, 102, 0.2);
+    color: #ffd166;
+    font-weight: 700;
   }
   .slider {
     height: 155px;

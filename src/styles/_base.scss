@@ -98,12 +98,24 @@ p {
 }
 
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-size: v.$font-size-lg;
   font-weight: 800;
   letter-spacing: 0.02em;
   text-decoration: none;
   color: v.$color-text-light;
   white-space: nowrap;
+
+  &__img {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(255, 209, 102, 0.7);
+    flex-shrink: 0;
+  }
 
   &:hover {
     color: #ffd166;
@@ -115,6 +127,38 @@ p {
   &__list {
     display: flex;
     align-items: center;
+  }
+
+  &__item-head {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  &__submenu-toggle {
+    @include m.flex-center();
+    width: 28px;
+    height: 28px;
+    margin-left: -4px;
+    margin-right: 4px;
+    padding: 0;
+    border: none;
+    border-radius: v.$radius-sm;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.9);
+    cursor: pointer;
+    transition: background-color v.$transition-fast, color v.$transition-fast;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #ffd166;
+    }
+  }
+
+  &__submenu-arrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    line-height: 1;
+    transition: transform v.$transition-fast;
   }
 
   &__item {
@@ -131,18 +175,15 @@ p {
       background-color: rgba(255, 255, 255, 0.35);
     }
 
-    &--has-submenu > .nav__link::after {
-      content: "▾";
-      margin-left: 6px;
-      font-size: 0.75em;
-    }
-
     &--has-submenu:hover .nav__submenu,
-    &--has-submenu:focus-within .nav__submenu,
     &--open .nav__submenu {
       opacity: 1;
       visibility: visible;
       transform: translateY(0);
+    }
+
+    &--open .nav__submenu-arrow {
+      transform: rotate(180deg);
     }
   }
 
@@ -163,8 +204,7 @@ p {
 
     &--active {
       color: #ffd166;
-      text-decoration: underline;
-      text-underline-offset: 6px;
+      box-shadow: inset 0 -2px 0 #ffd166;
     }
   }
 

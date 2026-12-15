@@ -3,8 +3,12 @@
     "postinstall": "cd ./test && npm i || true",
     "test": "cd ./test && npm run test",
     "build": "echo \"Dummy build script for Autocode\"",
+    "compile": "npm run build:scss",
     "build:scss": "sass src/styles/style.scss src/dist/style.css && sass src/styles/style.scss src/dist/style.min.css --style=compressed",
-    "watch:scss": "sass --watch src/styles:src/dist"
+    "watch:scss": "sass --watch src/styles:src/dist",
+    "lint:js": "eslint \"src/scripts/**/*.js\" \"test/**/*.test.js\"",
+    "lint:scss": "stylelint \"src/styles/**/*.scss\"",
+    "lint": "npm run lint:js && npm run lint:scss"
   },
   "name": "final-project",
   "version": "1.0.0",
@@ -19,6 +23,13 @@
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
-    "sass": "^1.108.2"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "jsdom": "^31.3.0",
+    "sass": "^1.108.2",
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "vitest": "^5.1.2"
   }
 }

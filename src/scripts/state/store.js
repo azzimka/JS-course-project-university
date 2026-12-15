@@ -5,7 +5,7 @@
 
 const STORAGE_KEY = 'horizon_travel_bookings_v1';
 
-class Store {
+export class Store {
   constructor() {
     this.tours = [];
     this.bookings = this.loadBookings();

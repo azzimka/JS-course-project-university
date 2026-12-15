@@ -70,6 +70,7 @@ p {
   &__top {
     @extend %container-inner;
     @include m.flex-between(v.$space-md);
+
     min-height: 60px;
     padding-block: v.$space-sm;
   }
@@ -82,7 +83,7 @@ p {
     width: 40px;
     height: 40px;
     padding: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid rgb(255 255 255 / 35%);
     border-radius: v.$radius-sm;
     background: transparent;
     cursor: pointer;
@@ -114,7 +115,7 @@ p {
     height: 34px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1.5px solid rgba(255, 209, 102, 0.7);
+    border: 1.5px solid rgb(255 209 102 / 70%);
     flex-shrink: 0;
   }
 
@@ -136,7 +137,8 @@ p {
   }
 
   &__submenu-toggle {
-    @include m.flex-center();
+    @include m.flex-center;
+
     width: 28px;
     height: 28px;
     margin-left: -4px;
@@ -145,12 +147,12 @@ p {
     border: none;
     border-radius: v.$radius-sm;
     background: transparent;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgb(255 255 255 / 90%);
     cursor: pointer;
     transition: background-color v.$transition-fast, color v.$transition-fast;
 
     &:hover {
-      background-color: rgba(255, 255, 255, 0.14);
+      background-color: rgb(255 255 255 / 14%);
       color: #ffd166;
     }
   }
@@ -173,7 +175,7 @@ p {
       display: block;
       width: 1px;
       height: 18px;
-      background-color: rgba(255, 255, 255, 0.35);
+      background-color: rgb(255 255 255 / 35%);
     }
 
     &--open .nav__submenu {
@@ -194,7 +196,7 @@ p {
     font-size: v.$font-size-sm;
     font-weight: 600;
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgb(255 255 255 / 90%);
     white-space: nowrap;
     transition: color v.$transition-fast, background-color v.$transition-fast;
 
@@ -284,7 +286,7 @@ p {
     justify-content: center;
     align-items: flex-start;
     padding: v.$space-lg 4rem;
-    background: linear-gradient(90deg, rgba(9, 50, 61, 0.85) 0%, rgba(9, 50, 61, 0.35) 65%, rgba(9, 50, 61, 0.1) 100%);
+    background: linear-gradient(90deg, rgb(9 50 61 / 85%) 0%, rgb(9 50 61 / 35%) 65%, rgb(9 50 61 / 10%) 100%);
     color: v.$color-text-light;
   }
 
@@ -300,7 +302,8 @@ p {
   }
 
   &__btn {
-    @include m.flex-center();
+    @include m.flex-center;
+
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -308,7 +311,7 @@ p {
     height: 36px;
     border: none;
     border-radius: 50%;
-    background-color: rgba(9, 50, 61, 0.65);
+    background-color: rgb(9 50 61 / 65%);
     color: v.$color-text-light;
     font-size: 1rem;
     cursor: pointer;
@@ -329,6 +332,7 @@ p {
 
   &__dots {
     @include m.flex-center(v.$space-sm);
+
     position: absolute;
     bottom: 10px;
     left: 50%;
@@ -339,9 +343,9 @@ p {
     width: 10px;
     height: 10px;
     padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    border: 1px solid rgb(255 255 255 / 80%);
     border-radius: 50%;
-    background-color: rgba(255, 255, 255, 0.35);
+    background-color: rgb(255 255 255 / 35%);
     cursor: pointer;
     transition: background-color v.$transition-fast, transform v.$transition-fast;
 
@@ -361,6 +365,7 @@ p {
 
   &__list {
     @extend %container-inner;
+
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -409,6 +414,7 @@ p {
 
   &__loading {
     @extend %container-inner;
+
     padding-block: v.$space-xl;
     text-align: center;
     color: v.$color-text-muted;
@@ -419,12 +425,13 @@ p {
 .footer {
   flex-shrink: 0;
   background-color: v.$color-primary-dark;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgb(255 255 255 / 85%);
   font-size: v.$font-size-xs;
 
   &__inner {
     @extend %container-inner;
     @include m.flex-between(v.$space-md);
+
     padding-block: 0.7rem;
   }
 
@@ -435,7 +442,7 @@ p {
 
   &__link {
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgb(255 255 255 / 85%);
 
     &:hover {
       color: #ffd166;

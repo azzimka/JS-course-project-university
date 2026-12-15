@@ -22,7 +22,7 @@ let currentPage = 'home';
 let currentCategory = 'all';
 let unsubscribeStore = null;
 
-function parseRouteFromHash() {
+export function parseRouteFromHash() {
   const raw = window.location.hash.replace(/^#/, '').trim();
   if (!raw) {
     return { page: 'home', category: 'all' };
@@ -39,14 +39,14 @@ function parseRouteFromHash() {
   };
 }
 
-function buildHash(page, category = 'all') {
+export function buildHash(page, category = 'all') {
   if (page === 'tours' && category && category !== 'all') {
     return `#tours?category=${encodeURIComponent(category)}`;
   }
   return `#${page}`;
 }
 
-function updateActiveNavigation(page, category) {
+export function updateActiveNavigation(page, category) {
   document.querySelectorAll('.nav__link').forEach((link) => {
     link.classList.toggle('nav__link--active', link.dataset.page === page);
   });
@@ -57,7 +57,7 @@ function updateActiveNavigation(page, category) {
   });
 }
 
-function updateBreadcrumbs(page, category) {
+export function updateBreadcrumbs(page, category) {
   const list = document.getElementById('breadcrumbs-list');
   if (!list) return;
 

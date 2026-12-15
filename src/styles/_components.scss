@@ -33,6 +33,7 @@
 // Section headers
 .section-header {
   @include m.flex-between(v.$space-md);
+
   flex-wrap: wrap;
   margin-bottom: v.$space-lg;
 
@@ -55,6 +56,7 @@
 
   &__hero {
     @extend %card-surface;
+
     padding: v.$space-xl;
     display: grid;
     gap: v.$space-md;
@@ -68,6 +70,7 @@
 
   &__stat {
     @extend %card-surface;
+
     padding: v.$space-lg;
     text-align: center;
 
@@ -88,6 +91,7 @@
 // Controls bar (Search, Filter, Sort)
 .controls {
   @extend %card-surface;
+
   display: grid;
   grid-template-columns: 2fr 1fr 1fr auto;
   gap: v.$space-md;
@@ -134,6 +138,7 @@
 
 .tour-card {
   @extend %card-surface;
+
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -163,7 +168,7 @@
     left: v.$space-sm;
     padding: 0.25rem 0.6rem;
     border-radius: 999px;
-    background-color: rgba(15, 76, 92, 0.88);
+    background-color: rgb(15 76 92 / 88%);
     color: v.$color-text-light;
     font-size: v.$font-size-xs;
     font-weight: 600;
@@ -185,6 +190,7 @@
 
   &__desc {
     @include m.line-clamp(2);
+
     font-size: v.$font-size-sm;
     color: v.$color-text-muted;
   }
@@ -227,6 +233,7 @@
 
   &__footer {
     @include m.flex-between(v.$space-sm);
+
     margin-top: auto;
     padding-top: v.$space-sm;
   }
@@ -241,11 +248,13 @@
 // Client Pagination
 .pagination {
   @include m.flex-center(v.$space-sm);
+
   flex-wrap: wrap;
   margin-top: v.$space-xl;
 
   &__btn {
     @extend %btn-base;
+
     min-width: 38px;
     padding: 0.45rem 0.8rem;
     background-color: v.$color-surface;
@@ -269,6 +278,7 @@
 .gallery {
   &__toolbar {
     @include m.flex-between(v.$space-md);
+
     flex-wrap: wrap;
     margin-bottom: v.$space-lg;
   }
@@ -287,6 +297,7 @@
 
   &__card {
     @extend %card-surface;
+
     width: 300px;
     overflow: hidden;
     cursor: pointer;
@@ -303,7 +314,8 @@
     height: 300px;
     background-color: v.$color-surface-alt;
     overflow: hidden;
-    @include m.flex-center();
+
+    @include m.flex-center;
   }
 
   &__img {
@@ -338,11 +350,13 @@
   &__board,
   &__details {
     @extend %card-surface;
+
     padding: v.$space-lg;
   }
 
   &__header {
     @include m.flex-between(v.$space-sm);
+
     margin-bottom: v.$space-md;
   }
 
@@ -423,6 +437,7 @@
   &__info,
   &__map-wrap {
     @extend %card-surface;
+
     padding: v.$space-lg;
   }
 
@@ -445,13 +460,16 @@
   position: fixed;
   inset: 0;
   z-index: v.$z-modal;
-  background-color: rgba(16, 42, 67, 0.6);
-  @include m.flex-center();
+  background-color: rgb(16 42 67 / 60%);
+
+  @include m.flex-center;
+
   padding: v.$space-md;
 }
 
 .modal {
   @extend %card-surface;
+
   width: 100%;
   max-width: 480px;
   max-height: 90vh;
@@ -461,6 +479,7 @@
 
   &__header {
     @include m.flex-between(v.$space-md);
+
     margin-bottom: v.$space-md;
   }
 
@@ -532,6 +551,7 @@
 
 .error-state {
   @extend %card-surface;
+
   padding: v.$space-xl;
   text-align: center;
   border-color: v.$color-danger;

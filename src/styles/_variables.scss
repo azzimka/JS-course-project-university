@@ -4,15 +4,13 @@ $color-primary-light: #16697a;
 $color-primary-dark: #09323d;
 $color-accent: #e36414;
 $color-accent-hover: #c8530b;
-
 $color-bg: #f4f7f9;
-$color-surface: #ffffff;
+$color-surface: #fff;
 $color-surface-alt: #edf2f6;
 $color-border: #d9e2ec;
-
 $color-text: #102a43;
 $color-text-muted: #486581;
-$color-text-light: #ffffff;
+$color-text-light: #fff;
 
 // Status colors
 $color-success: #1b8a5a;
@@ -23,7 +21,7 @@ $color-danger: #c81e1e;
 $color-danger-bg: #fde8e8;
 
 // Typography
-$font-main: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$font-main: "Inter", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, sans-serif;
 $font-size-xs: 0.75rem;
 $font-size-sm: 0.875rem;
 $font-size-base: 1rem;
@@ -43,9 +41,9 @@ $container-max: 1200px;
 $radius-sm: 6px;
 $radius-md: 10px;
 $radius-lg: 16px;
-$shadow-sm: 0 2px 6px rgba(16, 42, 67, 0.08);
-$shadow-md: 0 8px 24px rgba(16, 42, 67, 0.12);
-$shadow-lg: 0 16px 40px rgba(16, 42, 67, 0.2);
+$shadow-sm: 0 2px 6px rgb(16 42 67 / 8%);
+$shadow-md: 0 8px 24px rgb(16 42 67 / 12%);
+$shadow-lg: 0 16px 40px rgb(16 42 67 / 20%);
 $transition-fast: 0.2s ease;
 $transition-base: 0.3s ease;
 

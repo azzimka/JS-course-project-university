@@ -47,7 +47,7 @@
   &:focus {
     outline: none;
     border-color: v.$color-primary-light;
-    box-shadow: 0 0 0 3px rgba(22, 105, 122, 0.16);
+    box-shadow: 0 0 0 3px rgb(22 105 122 / 16%);
   }
 }
 

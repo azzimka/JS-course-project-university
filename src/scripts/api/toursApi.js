@@ -3,7 +3,7 @@
 const TOURS_ENDPOINT = './data/tours.json';
 const REQUEST_TIMEOUT_MS = 8000;
 
-function validateTour(item) {
+export function validateTour(item) {
   return (
     item &&
     typeof item.id !== 'undefined' &&
@@ -40,7 +40,9 @@ export async function fetchTours(endpoint = TOURS_ENDPOINT) {
     return validTours;
   } catch (error) {
     if (error.name === 'AbortError') {
-      throw new Error('Request timed out while loading excursions. Please try again.');
+      throw new Error('Request timed out while loading excursions. Please try again.', {
+        cause: error,
+      });
     }
     throw error;
   } finally {

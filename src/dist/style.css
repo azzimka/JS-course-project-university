@@ -1,5 +1,5 @@
 .about__hero, .about__stat, .controls, .tour-card, .gallery__card, .calendar__board, .calendar__details, .contacts__info, .contacts__map-wrap, .modal, .error-state {
-  background-color: #ffffff;
+  background-color: #fff;
   border: 1px solid #d9e2ec;
   border-radius: 10px;
   box-shadow: 0 2px 6px rgba(16, 42, 67, 0.08);
@@ -34,7 +34,7 @@
   padding: 0.6rem 0.85rem;
   border: 1px solid #d9e2ec;
   border-radius: 6px;
-  background-color: #ffffff;
+  background-color: #fff;
   color: #102a43;
   font-family: inherit;
   font-size: 0.875rem;
@@ -67,7 +67,7 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: clip;
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: #102a43;
@@ -113,7 +113,7 @@ p {
   width: 100%;
   z-index: 100;
   background-color: #0f4c5c;
-  color: #ffffff;
+  color: #fff;
   box-shadow: 0 2px 6px rgba(16, 42, 67, 0.08);
 }
 .header__top {
@@ -141,7 +141,7 @@ p {
   display: block;
   width: 100%;
   height: 2px;
-  background-color: #ffffff;
+  background-color: #fff;
   border-radius: 2px;
   transition: transform 0.2s ease, opacity 0.2s ease;
 }
@@ -154,7 +154,7 @@ p {
   font-weight: 800;
   letter-spacing: 0.02em;
   text-decoration: none;
-  color: #ffffff;
+  color: #fff;
   white-space: nowrap;
 }
 .logo__img {
@@ -247,7 +247,7 @@ p {
   left: 0;
   min-width: 190px;
   padding: 0.25rem 0;
-  background-color: #ffffff;
+  background-color: #fff;
   color: #102a43;
   border: 1px solid #d9e2ec;
   border-radius: 6px;
@@ -309,7 +309,7 @@ p {
   align-items: flex-start;
   padding: 1.5rem 4rem;
   background: linear-gradient(90deg, rgba(9, 50, 61, 0.85) 0%, rgba(9, 50, 61, 0.35) 65%, rgba(9, 50, 61, 0.1) 100%);
-  color: #ffffff;
+  color: #fff;
 }
 .slider__title {
   font-size: 1.375rem;
@@ -332,7 +332,7 @@ p {
   border: none;
   border-radius: 50%;
   background-color: rgba(9, 50, 61, 0.65);
-  color: #ffffff;
+  color: #fff;
   font-size: 1rem;
   cursor: pointer;
   transition: background-color 0.2s ease;
@@ -374,7 +374,7 @@ p {
 
 .breadcrumbs {
   flex-shrink: 0;
-  background-color: #ffffff;
+  background-color: #fff;
   border-bottom: 1px solid #d9e2ec;
 }
 .breadcrumbs__list {
@@ -446,14 +446,14 @@ p {
 
 .btn--primary {
   background-color: #0f4c5c;
-  color: #ffffff;
+  color: #fff;
 }
 .btn--primary:hover:not(:disabled) {
   background-color: #16697a;
 }
 .btn--accent {
   background-color: #e36414;
-  color: #ffffff;
+  color: #fff;
 }
 .btn--accent:hover:not(:disabled) {
   background-color: #c8530b;
@@ -465,11 +465,11 @@ p {
 }
 .btn--outline:hover:not(:disabled) {
   background-color: #0f4c5c;
-  color: #ffffff;
+  color: #fff;
 }
 .btn--danger {
   background-color: #c81e1e;
-  color: #ffffff;
+  color: #fff;
 }
 .btn--danger:hover:not(:disabled) {
   background-color: #9b1c1c;
@@ -586,7 +586,7 @@ p {
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
   background-color: rgba(15, 76, 92, 0.88);
-  color: #ffffff;
+  color: #fff;
   font-size: 0.75rem;
   font-weight: 600;
   text-transform: capitalize;
@@ -666,7 +666,7 @@ p {
 .pagination__btn {
   min-width: 38px;
   padding: 0.45rem 0.8rem;
-  background-color: #ffffff;
+  background-color: #fff;
   color: #102a43;
   border: 1px solid #d9e2ec;
 }
@@ -677,7 +677,7 @@ p {
 .pagination__btn--active {
   background-color: #0f4c5c;
   border-color: #0f4c5c;
-  color: #ffffff;
+  color: #fff;
 }
 
 .gallery__toolbar {
@@ -773,7 +773,7 @@ p {
   padding: 6px;
   border: 1px solid #d9e2ec;
   border-radius: 6px;
-  background-color: #ffffff;
+  background-color: #fff;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -805,7 +805,7 @@ p {
   padding: 1px 5px;
   border-radius: 999px;
   background-color: #1b8a5a;
-  color: #ffffff;
+  color: #fff;
   font-weight: 600;
 }
 
@@ -893,7 +893,7 @@ p {
 .toast {
   padding: 0.75rem 1rem;
   border-radius: 6px;
-  color: #ffffff;
+  color: #fff;
   font-size: 0.875rem;
   font-weight: 600;
   box-shadow: 0 8px 24px rgba(16, 42, 67, 0.12);

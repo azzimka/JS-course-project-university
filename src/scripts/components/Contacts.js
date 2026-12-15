@@ -100,9 +100,9 @@ export function render(container) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const name = form.name.value.trim();
-    const email = form.email.value.trim();
-    const message = form.message.value.trim();
+    const name = form.querySelector('[name="name"]').value.trim();
+    const email = form.querySelector('[name="email"]').value.trim();
+    const message = form.querySelector('[name="message"]').value.trim();
 
     const errors = {
       name: name.length < 2 ? 'Please enter your name (at least 2 characters).' : '',

@@ -164,10 +164,10 @@ export function openBookingModal(tourId) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
 
-    const userName = form.userName.value.trim();
-    const email = form.email.value.trim();
-    const phone = form.phone.value.trim();
-    const seats = Number(form.seats.value);
+    const userName = form.querySelector('[name="userName"]').value.trim();
+    const email = form.querySelector('[name="email"]').value.trim();
+    const phone = form.querySelector('[name="phone"]').value.trim();
+    const seats = Number(form.querySelector('[name="seats"]').value);
 
     const errors = {
       userName: '',

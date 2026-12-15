@@ -10,12 +10,12 @@
 
 html,
 body {
-  height: 100%;
+  min-height: 100%;
   width: 100%;
   max-width: 100%;
   margin: 0;
   padding: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
   font-family: v.$font-main;
   font-size: 16px;
   line-height: 1.5;
@@ -47,20 +47,21 @@ p {
   margin: 0;
 }
 
-// SPA shell: header, breadcrumbs & footer stay stationary while <main> stretches & scrolls
+// SPA shell: <main> stretches to fill viewport; footer sits naturally at page bottom
 .app {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
-  overflow: hidden;
 }
 
 // Header & Top Navigation
 .header {
   flex-shrink: 0;
-  position: relative;
+  position: sticky;
+  top: 0;
+  width: 100%;
   z-index: v.$z-header;
   background-color: v.$color-primary;
   color: v.$color-text-light;
@@ -175,7 +176,6 @@ p {
       background-color: rgba(255, 255, 255, 0.35);
     }
 
-    &--has-submenu:hover .nav__submenu,
     &--open .nav__submenu {
       opacity: 1;
       visibility: visible;
@@ -397,13 +397,10 @@ p {
   }
 }
 
-// Main scrollable content area
+// Main content area (stretches to push footer to bottom)
 .main {
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 1 0 auto;
   width: 100%;
-  overflow-y: auto;
-  overflow-x: hidden;
   padding-block: v.$space-lg;
 
   &__container {
